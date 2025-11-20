@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Eligibility Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🏦 Loan Eligibility Application</h1>
+    <p>{{ app_description }}</p>
+
+    <form action="/check_eligibility" method="post">
+        <label for="name">Full Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label for="dob">Date of Birth:</label><br>
+        <input type="date" name="dob" required><br><br>
+
+        <label for="credit_score">Credit Score:</label><br>
+        <input type="number" name="credit_score" min="300" max="850" required><br><br>
+
+        <label for="salary">Annual Salary (USD):</label><br>
+        <input type="number" name="salary" step="0.01" required><br><br>
+
+        <label for="immigration">Immigration Status:</label><br>
+        <select name="immigration" required>
+            <option value="">Select Status</option>
+            <option value="H1B">H1B</option>
+            <option value="OPT">OPT</option>
+            <option value="CPT">CPT</option>
+            <option value="GC">Green Card</option>
+            <option value="Citizen">Citizen</option>
+        </select><br><br>
+
+        <button type="submit">Check Eligibility</button>
+    </form>
+</div>
+</body>
+</html>

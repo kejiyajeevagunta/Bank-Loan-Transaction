@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Eligibility Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>💬 Loan Eligibility Result</h1>
+    <p>{{ app_description }}</p>
+
+    <div class="result-box">
+        <h3>Applicant Name:</h3>
+        <p>{{ name }}</p>
+
+        <h3>Message:</h3>
+        <p><strong>{{ message }}</strong></p>
+
+        <h3>Model Prediction:</h3>
+        <p>{{ label }} (Confidence: {{ score }})</p>
+    </div>
+
+    <a href="/">🔙 Apply Again</a>
+</div>
+</body>
+</html>
